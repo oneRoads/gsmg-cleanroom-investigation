@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GSMG 5 BTC 调查报告</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: editorial-technical single-column dossier (max 980px) with sticky section nav, inline SVG topology diagram, interactive SalPhaseIon segment map, and filterable elimination ledger. */
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --surface-alt: #eef2f6;
+  --fg: #111827;
+  --muted: #4b5563;
+  --border: #d5dce4;
+  --accent: #2b4c9b;
+  --accent-soft: #e8eefb;
+  --ok: #0f766e;
+  --ok-bg: #e6f6f4;
+  --warn: #b45309;
+  --warn-bg: #fef3e2;
+  --bad: #b91c1c;
+  --bad-bg: #fdecec;
+  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-alt: #1f2630;
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+    --accent: #6ea8fe;
+    --accent-soft: #17263f;
+    --ok: #3fb9a9;
+    --ok-bg: #112926;
+    --warn: #f0b44c;
+    --warn-bg: #2c2212;
+    --bad: #f87171;
+    --bad-bg: #31171a;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-alt: #1f2630;
+  --fg: #e6edf3;
+  --muted: #8b949e;
+  --border: #30363d;
+  --accent: #6ea8fe;
+  --accent-soft: #17263f;
+  --ok: #3fb9a9;
+  --ok-bg: #112926;
+  --warn: #f0b44c;
+  --warn-bg: #2c2212;
+  --bad: #f87171;
+  --bad-bg: #31171a;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--surface);
+  z-index: 20;
+}
+
+.topbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 15;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-block: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--accent);
+  display: inline-block;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.nav-links a:hover, .nav-links a:focus-visible {
+  color: var(--accent);
+  outline: none;
+  background: var(--accent-soft);
+}
+
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 24px;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 34px);
+  line-height: 1.25;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  max-width: 72ch;
+  font-size: 15px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.kpi-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 68px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  text-wrap: balance;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+p { margin: 0; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.tag-ok { background: var(--ok-bg); color: var(--ok); }
+.tag-warn { background: var(--warn-bg); color: var(--warn); }
+.tag-bad { background: var(--bad-bg); color: var(--bad); }
+.tag-accent { background: var(--accent-soft); color: var(--accent); }
+
+.surface-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.scroll-x {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+figcaption {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-alt);
+  white-space: nowrap;
+}
+
+tr:last-child td { border-bottom: none; }
+
+code, .mono {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.inline-code {
+  background: var(--surface-alt);
+  padding: 1px 5px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+/* Interactive Envelopes Tabs */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.tab-btn:focus-visible, .filter-btn:focus-visible, .seg-chip:focus-visible, .copy-btn:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.meta-item {
+  background: var(--surface-alt);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.meta-k {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.meta-v {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  word-break: break-all;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.copy-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-family: var(--font-sans);
+  padding: 2px 7px;
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.copy-btn:hover { color: var(--fg); border-color: var(--accent); }
+
+/* SalPhaseIon Segment Map */
+.seg-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seg-chip {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--fg);
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.seg-chip small {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.seg-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.seg-chip.is-open { border-left: 3px solid var(--warn); }
+.seg-chip.is-solved { border-left: 3px solid var(--ok); }
+.seg-chip.is-lock { border-left: 3px solid var(--bad); }
+
+.seg-detail {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Elimination Ledger Controls */
+.ledger-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 12.5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.search-input {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  min-width: 210px;
+  flex: 1 1 210px;
+  max-width: 300px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.fact-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.callout.warn { border-left-color: var(--warn); }
+.callout.bad { border-left-color: var(--bad); }
+
+.footer-note {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 520px) {
+  .search-input { max-width: 100%; }
+  th, td { padding: 8px 9px; font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-dot"></span>GSMG.io 5 BTC 洁净室调查报告</div>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#topology">拓扑总览</a>
+      <a href="#solved">已解主线</a>
+      <a href="#envelopes">三只未解封包</a>
+      <a href="#sal-map">SalPhaseIon 解构</a>
+      <a href="#ledger">证伪台账</a>
+      <a href="#profile">作者画像与剩余事实</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <div class="eyebrow">Cleanroom Investigation Dossier · 2026-12-05 · M20 Baseline</div>
+    <h1>GSMG.io 5 BTC 谜题洁净室阶段总报告</h1>
+    <p class="lead">完整汇总自清场至今的全部双端独立核验结果（X01–X08、P01–P04、M01–M20）：剥离所有社区填充假阳性与历史误传，固化已证实作者原件、3 个 P1 未解封包边界、作者画像及仅剩的 3 项未解硬事实。</p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span class="kpi-label">已证实可读止步点</span>
+        <span class="kpi-val">Phase 3.2</span>
+        <span class="kpi-sub">E01–E03 全量精确复现</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">未解 P1 作者封包</span>
+        <span class="kpi-val">3 只</span>
+        <span class="kpi-sub">E04 (96B) · E05 (96B) · E06 (1,344B)</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">1a 全量链上地址核查</span>
+        <span class="kpi-val">4,833 / 4,833</span>
+        <span class="kpi-sub">公开前命中 0 · 三方节点一致</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">洁净室双端核验减法</span>
+        <span class="kpi-val">X08 · P04 · M20</span>
+        <span class="kpi-sub">全轮 Node/Python passed: true</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="topology">
+    <h2>谜题真实拓扑与伪链边界</h2>
+    <div class="surface-box">
+      <figure>
+        <div class="scroll-x">
+          <svg viewBox="0 0 880 340" role="img" aria-label="GSMG 5 BTC 谜题真实主线、支线未解封包与已剔除社区伪链的拓扑关系图" style="min-width: 680px; width: 100%; height: auto; display: block;">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"></path>
+              </marker>
+              <marker id="arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--warn)"></path>
+              </marker>
+              <marker id="arr-bad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--bad)"></path>
+              </marker>
+            </defs>
+
+            <!-- Row 1: Verified Mainline -->
+            <rect x="16" y="24" width="128" height="58" rx="6" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.5"></rect>
+            <text x="80" y="48" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)">Phase 0 首图</text>
+            <text x="80" y="67" text-anchor="middle" font-size="11" fill="var(--muted)">14×14 螺旋 → URL</text>
+
+            <line x1="144" y1="53" x2="180" y2="53" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr)"></line>
+
+            <rect x="184" y="24" width="126" height="58" rx="6" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.5"></rect>
+            <text x="247" y="48" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)">Phase 1 &amp; 2</text>
+            <text x="247" y="67" text-anchor="middle" font-size="11" fill="var(--muted)">E01 (648B) · 7段</text>
+
+            <line x1="310" y1="53" x2="346" y2="53" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr)"></line>
+
+            <rect x="350" y="24" width="130" height="58" rx="6" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.5"></rect>
+            <text x="415" y="48" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)">Phase 3 (E02)</text>
+            <text x="415" y="67" text-anchor="middle" font-size="11" fill="var(--muted)">4,090B · 3 谜题</text>
+
+            <line x1="480" y1="53" x2="516" y2="53" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr)"></line>
+
+            <rect x="520" y="24" width="150" height="58" rx="6" fill="var(--ok-bg)" stroke="var(--ok)" stroke-width="1.5"></rect>
+            <text x="595" y="48" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)">Phase 3.2 (E03)</text>
+            <text x="595" y="67" text-anchor="middle" font-size="11" fill="var(--muted)">IBM1141+VIC · 2,422B</text>
+
+            <line x1="670" y1="53" x2="714" y2="53" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-warn)"></line>
+
+            <rect x="718" y="24" width="144" height="58" rx="6" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.6"></rect>
+            <text x="790" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--warn)">E05 未解 (96B)</text>
+            <text x="790" y="67" text-anchor="middle" font-size="11" fill="var(--muted)">salt b45a… · 64–79B</text>
+
+            <!-- Branch down from Phase 0 to Decentraland / SalPhaseIon -->
+            <path d="M 80 82 L 80 156 L 178 156" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr)"></path>
+            <text x="90" y="138" font-size="11" fill="var(--muted)">页脚 SHA256</text>
+            <text x="90" y="151" font-size="11" fill="var(--muted)">+ DCL HASHTHETEXT</text>
+
+            <rect x="184" y="128" width="180" height="60" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"></rect>
+            <text x="274" y="152" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--fg)">SalPhaseIon 页面</text>
+            <text x="274" y="171" text-anchor="middle" font-size="11" fill="var(--muted)">P91 · T570 · 4 可读标签</text>
+
+            <line x1="364" y1="158" x2="416" y2="158" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-warn)"></line>
+
+            <rect x="420" y="128" width="146" height="60" rx="6" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.6"></rect>
+            <text x="493" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--warn)">E04 未解 (48/96B)</text>
+            <text x="493" y="171" text-anchor="middle" font-size="11" fill="var(--muted)">salt 3ab5… · 夹 enter</text>
+
+            <line x1="566" y1="158" x2="616" y2="158" stroke="var(--warn)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-warn)"></line>
+
+            <rect x="620" y="128" width="140" height="60" rx="6" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.6"></rect>
+            <text x="690" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--warn)">E06 未解 (1,344B)</text>
+            <text x="690" y="171" text-anchor="middle" font-size="11" fill="var(--muted)">Cosmic Duality</text>
+
+            <line x1="760" y1="158" x2="788" y2="158" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arr)"></line>
+
+            <rect x="792" y="132" width="72" height="52" rx="6" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.4"></rect>
+            <text x="828" y="155" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">yinyang</text>
+            <text x="828" y="172" text-anchor="middle" font-size="10.5" fill="var(--muted)">#39237 下阶</text>
+
+            <!-- Eliminated Pseudo-Chain Box -->
+            <rect x="184" y="232" width="678" height="82" rx="6" fill="var(--bad-bg)" stroke="var(--bad)" stroke-width="1.3" stroke-dasharray="5 3"></rect>
+            <text x="202" y="256" font-size="12.5" font-weight="700" fill="var(--bad)">已硬剔除的社区伪链与干扰项（X01–X08 · P01–P04 · M15）</text>
+            <text x="202" y="278" font-size="11.5" fill="var(--fg)">• 社区 Sal 79B → WIF → Chain2 → Cosmic 103×103 → Half/BetterHalf → E07 Chain4（全部仅 pad=1 假阳性，4,833 地址公开前 0 交易）</text>
+            <text x="202" y="299" font-size="11.5" fill="var(--fg)">• url_blob 非作者原件 · E04 R/k 抄错（官方确为 J/s）· 首图 QR 三定位框 1,467 像素（96.02% 对称抗锯齿伪影）· BYTENPHASE（43,680 密钥欠定）</text>
+
+            <line x1="493" y1="188" x2="493" y2="228" stroke="var(--bad)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arr-bad)"></line>
+            <line x1="690" y1="188" x2="690" y2="228" stroke="var(--bad)" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arr-bad)"></line>
+          </svg>
+        </div>
+        <figcaption>图 1：已证实可读主线（绿）、尚未可读打开的 3 只 P1 作者封包（橙）与已彻底剔除的社区伪链（红虚线框）。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="solved">
+    <h2>已证实解题先后逻辑链（Phase 0 → Phase 3.2 + Decentraland）</h2>
+    <div class="surface-box scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>阶段</th>
+            <th>载体与入口</th>
+            <th>精确解开规则（均经本地双端复现）</th>
+            <th>输出 / 状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phase 0</strong></td>
+            <td>首图 <code class="inline-code">puzzle.png</code>（14×14）</td>
+            <td>左上 `(0,0)` 先向下逆时针向内螺旋；黑/蓝=1、白/黄/灰=0；前 192 位转 ASCII，尾剩 4 位 `0000`</td>
+            <td><span class="tag tag-ok">复现</span> <code class="inline-code">gsmg.io/theseedisplanted</code></td>
+          </tr>
+          <tr>
+            <td><strong>Phase 1</strong></td>
+            <td><code class="inline-code">/theseedisplanted</code></td>
+            <td>隐藏 POST 表单 + 8 色块拼图（Logic《The Warning》“Phase two”后首句，全小写无空格）</td>
+            <td><span class="tag tag-ok">复现</span> 跳转 Phase 2 长 URL</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 2 (E01)</strong></td>
+            <td><code class="inline-code">archive_raw.html</code> TA[0]</td>
+            <td><code class="inline-code">SHA256("causality").hexdigest()</code> + EVP(SHA-256) + AES-256-CBC</td>
+            <td><span class="tag tag-ok">648 B</span> 含 Safenet/Luna/HSM 与荷兰鹿特丹自检坐标</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 3 (E02)</strong></td>
+            <td><code class="inline-code">archive_raw.html</code> TA[1]</td>
+            <td>7 段答案无分隔直拼（含 `11110`、`0x` 创世块反转 hex、作者手写 `0 1` FEN）→ SHA-256 hex</td>
+            <td><span class="tag tag-ok">4,090 B</span> 3 道谜题 + 内嵌密文 E03</td>
+          </tr>
+          <tr>
+            <td><strong>Phase 3.2 (E03)</strong></td>
+            <td>E02 内嵌密文</td>
+            <td><code class="inline-code">SHA256("jacquefresco…uncertaintyprinciple").hexdigest()</code>；内部 1,539B IBM1141+Beaufort（零残余）+ 149 位 VIC</td>
+            <td><span class="tag tag-ok">2,422 B</span> 含 Half/BetterHalf 句 + 末尾 96B <strong>E05</strong></td>
+          </tr>
+          <tr>
+            <td><strong>支线入口</strong></td>
+            <td>Decentraland <code class="inline-code">(-41,-17)</code></td>
+            <td>立体声反相抵消 → 频谱 <code class="inline-code">HASHTHETEXT</code> → 首图文字+奖池地址 SHA-256</td>
+            <td><span class="tag tag-ok">复现</span> <code class="inline-code">/89727c59…6a32</code>（Sal + Cosmic）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="envelopes">
+    <h2>尚未可读打开的 3 只 P1 作者密文封包</h2>
+    <div class="tab-bar" role="tablist" aria-label="未解封包选择">
+      <button type="button" class="tab-btn" role="tab" id="tab-e04" aria-selected="true" data-env="e04">E04 · SalPhaseIon (48/96 B)</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-e05" aria-selected="false" data-env="e05">E05 · Phase 3.2 尾包 (96 B)</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-e06" aria-selected="false" data-env="e06">E06 · Cosmic Duality (1,344 B)</button>
+    </div>
+    <div class="surface-box" id="env-panel" role="tabpanel"></div>
+  </section>
+
+  <section class="section" id="sal-map">
+    <h2><code class="mono">SalPhaseIon.txt</code>（1,075 紧凑字符）交互式结构切片图</h2>
+    <div class="surface-box">
+      <div class="seg-track" id="seg-track" role="group" aria-label="SalPhaseIon 分段"></div>
+      <div class="seg-detail" id="seg-detail"></div>
+    </div>
+  </section>
+
+  <section class="section" id="ledger">
+    <h2>全量洁净室证伪与核验台账（X01–X08 · P01–P04 · M01–M20）</h2>
+    <div class="ledger-controls">
+      <div class="filter-group" role="group" aria-label="台账分类筛选">
+        <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">全部 (32)</button>
+        <button type="button" class="filter-btn" data-cat="X" aria-pressed="false">第一档 硬剔除 (X)</button>
+        <button type="button" class="filter-btn" data-cat="P" aria-pressed="false">第二档 伪链 (P)</button>
+        <button type="button" class="filter-btn" data-cat="M" aria-pressed="false">第三档 减法验证 (M)</button>
+      </div>
+      <input type="search" id="ledger-search" class="search-input" placeholder="搜索编号、关键词、算法或实验…">
+    </div>
+    <div class="surface-box scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>编号</th>
+            <th>档位</th>
+            <th>对象 / 检验范围</th>
+            <th>核验结果与关键指标</th>
+            <th>回执状态</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="profile">
+    <h2>作者画像、历史误传纠偏与仅剩的 3 项未解硬事实</h2>
+    <div class="two-col">
+      <div class="surface-box">
+        <h3>作者 Jrk Bgrt 核实画像（源自 7 年原话）</h3>
+        <ul class="fact-list" style="margin-top: 10px;">
+          <li><strong>低技术门槛工具箱</strong>：自承“连脚本小子都算不上”（<code class="inline-code">creator_jrk.txt:1056</code>），首图用 MS Paint 默认色板，哈希用网页 <code class="inline-code">passwordsgenerator.net</code>，加密用标准 OpenSSL CLI，且坦承多处手工拼写失误（`givetit`、`HUNDREDFOURTY`、手写 FEN `0 1`）。</li>
+          <li><strong>固定脑洞套路</strong>：字面删字（`i5-i=5`）、语义取反（`nothing else × -1 = 42`）、整串倒序（Reverse）、字母表直觉序号（`B=2/Y=25`、`bef=256`）及“对立相吸 / 阴阳 / `Half &amp; BetterHalf`（日常称伴侣）”。</li>
+          <li><strong>2023–2026 时间锚点</strong>：2023-01/08 看过 Naddiseo GitHub（无任何伪链）称“最难部分已完成”；2024-11 称“只差 1 微步当天可解”；2025-04 确认 `yinyang` 在解开 AES 后（2 小时通关）；2026-07-13 称“密友最有机会解出，只是缺技术能力”。</li>
+        </ul>
+      </div>
+
+      <div class="surface-box">
+        <h3>本轮核实纠正的 4 处历史误传</h3>
+        <ul class="fact-list" style="margin-top: 10px;">
+          <li><strong>E01 `# X 2 S H … #`</strong>：《LOOSE-ENDS》误标未解，实际已 100% 解通为鹿特丹 SafeNet 坐标 `51°52'28.0"N, 4°24'23.2"E`。</li>
+          <li><strong>`104 is the fefefe square`</strong>：系社区用户 `@janusz_baran` 猜测（<code class="inline-code">sowut:3356</code>），作者仅回 `HUNDREDFOURTY` 为拼写错误。</li>
+          <li><strong>`theory of everything`（#8354）</strong>：完整上下文证实系顺着玩家 `#8308` 吐槽开的冷幽默玩笑。</li>
+          <li><strong>`ASCII 127`（DEL）</strong>：系回复 `@Saberto_0th` 的黑色幽默，并非密码提示；另已视觉核验 7 张缺失日期截图（确认 2022-12-10 封面为宇宙阴阳图）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <h3>截至 M20 依然未被任何机制解释的 3 个客观原件硬事实</h3>
+      <ol class="fact-list" style="margin-top: 4px;">
+        <li><strong>首图唯一 `#FEFEFE` 灰格 `(r7,c4)` 与 `P91` 25→23 截断</strong>：全图唯独 `(r7,c4)` 5,625 px 为非 MS Paint 默认自定义色，恰在兔子正左 Row 7（`spiral0=163` / `row_major1=103` 均质数），被 `P91` 录进第 21 质数位 `b`，但脚本在第 23 个质数（token 83，总长 `91=7×13`）截断，丢掉紧贴兔子上下两侧的最后 2 格 `(8,5) 蓝` 与 `(5,6) 黄`；且 4 队达 Sal 后作者仍称首图“另一扇门”后台无法检测。</li>
+        <li><strong>`T570` 的 `538 + 32` 断层与局部聚集</strong>：精确 DP 换点在 `538`（`p=0.0100`），前 538 字 `g=107` 翻倍，末 32 字平稳且同时缺 `e/g`（`p=0.0004`），全文存在 `ggggg`、`eeeieee`、`bcbc`、`dede`、`biibibbib`、`dcba` 强局部聚集（高度符合与 `P91` 60 间隙同源的手敲掩护特征，也未排除尚未建模的非古典数据结构）。</li>
+        <li><strong>3 只 P1 封包仍未打开</strong>：在排除全部常规 KDF/密码、古典解码、非 ASCII/IBM1141/`pad >= 3`、首图几何与精修核对表之后，依 `AGENTS.md` 边界不宣称不可解，但建议暂停一切无新原件洞见的自动化扫包，以 M20 作为零污染阶段性封档基线。</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    <span>完整 Markdown 报告：<code class="mono">docs/GSMG_INVESTIGATION_REPORT_2026-12-05.md</code></span>
+    <span>主台账：<code class="mono">STATUS.md</code> · <code class="mono">BELIEF_STATE.md</code> · <code class="mono">docs/ELIMINATION_LEDGER_2026-12-02.md</code></span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  const ENVELOPES = {
+    e04: {
+      title: 'E04 · SalPhaseIon 内嵌封包（E04a 48 B / E04b 96 B）',
+      badge: 'P1 官方原件 · 未可读打开',
+      desc: '位于 SalPhaseIon.txt 末尾，由两段 64 字符 Base64 组成，中间插入 40 位 a/b 二进制（解码为 enter）。后半段单独解码无 Salted__ 头，对照 E05 的 64+64 换行排版，完整封包主读法为跨 enter 拼接的 96 B（E04b）。2023–2026 官方 Wayback 与 live 快照一致裁决第 18/51 字符为 J/s。',
+      fields: [
+        { k: 'Base64 长度', v: '64 (E04a) / 128 (E04b)' },
+        { k: '解码总字节', v: '48 B (E04a) / 96 B (E04b)' },
+        { k: 'OpenSSL Salt (hex)', v: '3ab585348552415d', copy: true },
+        { k: '密文块 (16 B)', v: '2 块 (E04a) / 5 块 (E04b)' },
+        { k: '明文可能长度', v: '16–31 B / 64–79 B' },
+        { k: 'E04b SHA-256', v: '9e2831e1b34b5f34796df47ccaf6530d48d371c61a6bff84d60db1064fa7a258', copy: true },
+      ],
+    },
+    e05: {
+      title: 'E05 · Phase 3.2（E03 明文）末尾封包（96 B）',
+      badge: 'P1 官方原件 · 作者 #2918 证实有货',
+      desc: '紧贴在 E03（2,422 B）最末尾，位于 “A fubcd-king & oracle-queen, thingky mvps, on a sad board but as wide as the first one seen.” 下方，精确为两行 64 字符 Base64 中间夹物理换行符。社区曾误将其绑在 Sal 79 B 假填充明文的 WIF 上（Chain2），现已彻底解耦。',
+      fields: [
+        { k: 'Base64 长度', v: '128 字符（64 + 换行 + 64）' },
+        { k: '解码总字节', v: '96 B' },
+        { k: 'OpenSSL Salt (hex)', v: 'b45a5e3d827593ca', copy: true },
+        { k: '密文块 (16 B)', v: '5 块（80 B 密文）' },
+        { k: '明文可能长度', v: '64–79 B' },
+        { k: 'E05 SHA-256', v: '291dfd6f3e759ec2e272b35a00c24907da70c3e7a9291b4c13605c7b0b4f3de9', copy: true },
+      ],
+    },
+    e06: {
+      title: 'E06 · Cosmic Duality 封包（1,344 B）',
+      badge: 'P1 官方原件 · 高度疑似通往 yinyang 阶段正文',
+      desc: '位于 /89727c59…6a32 页面第二个文本框（<h1> Cosmic Duality </h1>）。尺寸为长文本页面级别（对照 E01 648B / E02 4,090B / E03 2,422B）。结合 2025-04-28 作者 #39237（“yinyang 是解开一个 AES 之后的下一阶段，到达后最多 2 小时通关”），极可能对应进入 yinyang 阶段的正文。社区 1,327 B 候选已证实与单字节随机填充不可区分。',
+      fields: [
+        { k: 'Base64 长度', v: '1,792 字符' },
+        { k: '解码总字节', v: '1,344 B' },
+        { k: 'OpenSSL Salt (hex)', v: '2d3f6fe06dc950e6', copy: true },
+        { k: '密文块 (16 B)', v: '83 块（1,328 B 密文）' },
+        { k: '明文可能长度', v: '1,312–1,327 B' },
+        { k: 'E06 SHA-256', v: 'b18950551a4dd0cb8a9378f0906ba18c03a15f0ee83eb98c6bc90165c5f79805', copy: true },
+      ],
+    },
+  };
+
+  const SAL_SEGMENTS = [
+    { id: 'p91', range: '[0:91]', label: 'P91', sub: '91字 · a..i', cls: 'is-open', status: '部分解开（23 质数位确证）', encoding: '83 token：23 质数位 b(2)/be(25) 精确对应首图前 23 个非黑白格（含第 21 格 #FEFEFE）；其余 60 非质数间隙（payload60）呈强局部聚集（p=0.0036）与 20.3% 连击，高度疑似人工掩护填充。', sample: 'dbbibfbhccbegbihabebeihbeggegebebbgehhebhhfbabfdhbeffcdbbfcccgbfbeeggecbedcibfbffgigbeeeabe' },
+    { id: 'm104', range: '[91:195]', label: 'M104', sub: '104字 · a/b', cls: 'is-solved', status: '已完全解开', encoding: '标准 8 位二进制（a=0, b=1），精确解码为 13 字节 ASCII：matrixsumlist。', sample: 'matrixsumlist' },
+    { id: 't570h', range: '[195:733]', label: 'T570[:538]', sub: '538字 · a..i', cls: 'is-open', status: '未解开（g=107 翻倍）', encoding: '完全不含 o(0)；g 出现 107 次（19.9%），Markov 转移无异常（p=0.196），含 ggggg / eeeieee / bcbc / dede 局部聚团；全部常规古典编码、隔离折零 DP（0/360）及 BYTENPHASE（43,680 密钥欠定）均未获有效明文。', sample: 'faedggeedfcbdabhhggcadcfeddgfdgbgigaaedggiafaecghggcdaihehah…' },
+    { id: 't570t', range: '[733:765]', label: 'T570[538:]', sub: '32字 · 缺e/g', cls: 'is-open', status: '未解开（主换点 p=0.01）', encoding: '精确 DP 换点位于 538；末尾 32 字同时缺 e 与 g（36 配对×两端置换 p=0.0004），段内统计平稳；已穷举全部 544,320 种 7→10 十进制大整数映射及 20,160 种 Base-7 映射（0 ASCII 命中），并排除作 32 列密钥/校验/原始 32B AES 密钥。', sample: 'bccahhbiibibbibdcbahaidhfahiihic' },
+    { id: 'z1', range: '[765:830]', label: 'Z1', sub: '63字 · a..i,o', cls: 'is-solved', status: '已完全解开', encoding: 'z 包围的十进制大整数（a=1..i=9, o=0）转大端字节，精确解出：lastwordsbeforearchichoice。', sample: 'lastwordsbeforearchichoice' },
+    { id: 'z2', range: '[830:860]', label: 'Z2', sub: '29字 · a..i,o', cls: 'is-solved', status: '已完全解开', encoding: '同 Z1 十进制大整数换底，精确解出：thispassword。', sample: 'thispassword' },
+    { id: 'sha1', range: '[860:895]', label: 'shabef #1', sub: '35字 · 明文', cls: 'is-solved', status: '明文可见（作者 🤐 认证）', encoding: 'bef=256 → sha256 + ourfirsthintisyourlastcommand。时间线死锁在 2019–2020 初（#225 首个哈希 / #1710 玫瑰诗 / HASHTHETEXT）。', sample: 'shabefourfirsthintisyourlastcommand' },
+    { id: 'e04', range: '[895:1063]', label: 'E04 + enter', sub: '64+40+64字', cls: 'is-lock', status: '未解封包（48/96 B）', encoding: '两段 64 字 Base64 中间夹 40 位 a/b 二进制（enter），构成 96 B Salted__ AES 封包（salt 3ab585348552415d）。', sample: 'U2FsdGVkX186tYU0hVJBXXUn… [enter] …QvX0t8v3jPB4okpspxeb…' },
+    { id: 'sha2', range: '[1063:1075]', label: 'shabef #2', sub: '12字 · 明文', cls: 'is-solved', status: '明文可见（原文精确）', encoding: 'bef=256 → sha256 + anstoo（原文精确为 anstoo，非社区瞎编的 secondanswer）。', sample: 'shabefanstoo' },
+  ];
+
+  const LEDGER = [
+    { id: 'X01', cat: 'X', obj: 'url_blob（112 B 密文）', res: 'Wayback 收录的社区猜测 URL 路径，非作者发布密文', ok: '报告核实' },
+    { id: 'X02', cat: 'X', obj: 'E04 误传 R/k 版本', res: '2023–2026 官方快照一致裁决精确为 J/s，R/k 系 AI 攻略抄错', ok: '快照核实' },
+    { id: 'X03', cat: 'X', obj: 'Half/BetterHalf 链上检查点', res: 'Issue #72 于 2026-01-29 公开推导（0 tx），首次入账 2026-02-05，全部 105 笔均晚于公开', ok: 'Node 36/36' },
+    { id: 'X04', cat: 'X', obj: 'E07（Chain4）及全部派生', res: 's=158 属随机填充点之一，同形族通过率 0.392% = 理论 1/256，统计与随机不可区分', ok: 'Node 18/18' },
+    { id: 'X05', cat: 'X', obj: 'shabefanstoo 改写为 secondanswer', res: '原文精确为 shabefanstoo，同族另有 2 条同样通过单字节填充', ok: 'Node 5/5' },
+    { id: 'X06', cat: 'X', obj: '首图 24 彩格“104.3 bit 独立载荷”', res: '24 彩格与 URL 每字节 LSB 24/24 完全一致，共用同一信息（Y02 撤回）', ok: '已核实' },
+    { id: 'X07', cat: 'X', obj: '单字节 PKCS#7 填充（0x01）作认证', res: '随机误报率 1/256，社区 E04/E05/E06/E07 均落入随机填充分布内', ok: 'Node 5/5' },
+    { id: 'X08', cat: 'X', obj: 'Cosmic/Chain4 全 4,833 地址链上历史（1a）', res: 'blockchain.info 49 批 + 700 旧检查点 0 偏差 + Blockstream/mempool 精查：公开前命中 0', ok: 'Node pass' },
+    { id: 'P01', cat: 'P', obj: '社区 E04 79 B 伪明文及 WIF 口令', res: '仅 96 B 读法 1 字节填充通过，踢掉伪明文、保留原密文', ok: '已隔离' },
+    { id: 'P02', cat: 'P', obj: '社区 E05（Chain2）伪明文', res: '依赖未认证 P01 且仅 1 字节填充通过，与 E04 解耦', ok: '已隔离' },
+    { id: 'P03', cat: 'P', obj: '社区 E06 Cosmic 1,327 B 与 103×103 矩阵', res: '仅 1 字节填充通过，Half/BetterHalf 时间线证伪，踢出候选槽', ok: '已隔离' },
+    { id: 'P04', cat: 'P', obj: 'DCL (-41,-17) 跨书页/词位映射', res: '100+ 轮无作者绑定依据，读数高度依赖版次分词，全部 0 命中', ok: '已冻结' },
+    { id: 'M01', cat: 'M', obj: 'T570 64×4 块预测 / 高 IC 信号', res: '300 对删字多重检验幻觉，置换对照无显著性', ok: 'SOLO R1' },
+    { id: 'M02', cat: 'M', obj: 'P91 L5 伪预言机', res: '5,000 次置换证伪为循环自指构造假象', ok: 'SOLO R6' },
+    { id: 'M03', cat: 'M', obj: 'd60/T570 全 9! 单一十进制大整数 ASCII', res: '模 2^32 数论消元彻底排除', ok: 'SOLO R2' },
+    { id: 'M04', cat: 'M', obj: 'P91/d60/T570 单字符折零十进制 ASCII', res: '270 组完整解析为 0；d60 59/60 在随机打乱中占 19.8%', ok: 'Node 44/44' },
+    { id: 'M05', cat: 'M', obj: 'Z1/Z2 整词无符号大整数读 P91/d60/T570', res: '7 片段 × 84 组最远边界均为 0，Z1/Z2 正控 100% 通过', ok: 'Node 44/44' },
+    { id: 'M06', cat: 'M', obj: '首图质数调色板 × Phase 3.2 行列和', res: '分层 family-maxT 100,000 轮置换 p+ = 0.3407，零模型常见', ok: '双脚本 pass' },
+    { id: 'M07', cat: 'M', obj: '彩格第 k 质数求和 479/484 命中 PRIVATEKEY', res: '事后发现、对灰格敏感，家族命中率 11.18%，入搜索 0 命中', ok: '已降权' },
+    { id: 'M08', cat: 'M', obj: '四要素标签/计算值/洁净室 v2 直接拼接 EVP', res: '累计 1.37 亿+ 次解密 + 2,150 万+ 标量（含 Cleanroom v2 160,160 口令）：0 命中', ok: 'Node pass' },
+    { id: 'M09', cat: 'M', obj: '13 种替代 OpenSSL KDF（含 PBKDF2）× 24 密码', res: 'Tier 1 (1,687,296) + Tier 2 PBKDF2 (21,720) = 1,709,016 解密 + 3,996,027 标量：0 命中', ok: 'Python pass' },
+    { id: 'M10', cat: 'M', obj: '三条线索直接编码 / 质数归零 / 多步 KDF', res: 'Base-9、2/3 字符对、3×3 Base-3、直接归零、1–10 轮迭代 SHA/XOR/HMAC/HKDF：33,864 解密 0 命中', ok: 'Node pass' },
+    { id: 'M11', cat: 'M', obj: '#8000 归零 + 23 标记 + 跨步棋盘/VIC 链式加法', res: 'T570 各逃逸位得分 1.37–1.65 落入随机基线（英文正控 3.18）；2,184 解密 0 命中', ok: 'Node pass' },
+    { id: 'M12', cat: 'M', obj: 'P91/T570 作 1D 步长/索引与 2D 坐标查表', res: '映射至 E01–E03/首图/Sal：1,092 候选 × 8,736 解密 + 7,008 标量 0 命中', ok: 'Node pass' },
+    { id: 'M13', cat: 'M', obj: 'VIC 完整双换位 + 无 P91/T570 后置阶段直打', res: '12×12 关键词对双层逆换位（576 组，植入正控 100% 还原）0 可读；27,552 解密 0 命中', ok: 'Node pass' },
+    { id: 'M14', cat: 'M', obj: '原件审计 + 真 payload60 纠偏 + 全 24 排列 + E05/shabef', res: 'E03 第 4 行 1,539 B 零残余；tail32 544,320 单射 0 命中；9,755 口令 × 78,040 解密 0 命中', ok: 'Node pass' },
+    { id: 'M15', cat: 'M', obj: 'QR 三定位框 1,467 像素封棺 + T570 换点/Base-7 穷举', res: 'QR 96.02% 对称 lag-3/4 抗锯齿伪影；T570 538 主换点 p=0.01；tail32 20,160 Base-7 0 命中', ok: 'Node pass' },
+    { id: 'M16', cat: 'M', obj: '首图非 QR 几何（#FEFEFE/红线/Row 7/14 宽掩码）', res: '红线 100% 均匀 #ED1C24；灰格唯一自定义色；2,320 候选 × 18,560 解密 + 28,824 标量 0 命中', ok: 'Node pass' },
+    { id: 'M17', cat: 'M', obj: 'T570[:538] + tail32 联合密钥/校验/隔离折零 DP', res: '37 种 tail32 变换 IC 未超基线；360 组隔离折零 DP 0/360（[:538] 最远 14/538）；416 原始 32B AES 0 命中', ok: 'Node pass' },
+    { id: 'M18', cat: 'M', obj: '三大概念开关（VIC 120 排列/交织/B=2,Y=25/enter 换行）', res: '13,658 互异口令 × 109,264 解密 + 154,667 标量 0 命中', ok: 'Node pass' },
+    { id: 'M19', cat: 'M', obj: '终极人工精修核对表（14×19×20 = 5,320 三元组）', res: '纸面 1..24 黄蓝质数位 + 质数筛 matrixsumlist + 电影/E03 lastwords：41,440 口令 × 331,520 解密 0 命中', ok: 'Node pass' },
+    { id: 'M20', cat: 'M', obj: '最终 3 项盲区（IBM1141/pad≥3/无SHA/BYTENPHASE/BIP32）', res: '80,848 解密 pad≥3 为 0；BYTENPHASE 43,680 密钥欠定且 0 命中；36 BIP32 与个人词表 0 命中', ok: 'Node pass' },
+  ];
+
+  // Render Envelope Tabs
+  const envPanel = document.getElementById('env-panel');
+  const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+
+  function copyText(text, btn) {
+    const done = () => {
+      const prev = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, cb) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function renderEnv(key) {
+    const env = ENVELOPES[key];
+    tabBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.env === key)));
+    envPanel.innerHTML = '';
+    const head = document.createElement('div');
+    head.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;';
+    const h3 = document.createElement('h3');
+    h3.textContent = env.title;
+    const badge = document.createElement('span');
+    badge.className = 'tag tag-warn';
+    badge.textContent = env.badge;
+    head.append(h3, badge);
+
+    const p = document.createElement('p');
+    p.style.cssText = 'color:var(--muted);margin-bottom:14px;font-size:14px;';
+    p.textContent = env.desc;
+
+    const grid = document.createElement('div');
+    grid.className = 'meta-grid';
+    env.fields.forEach(f => {
+      const box = document.createElement('div');
+      box.className = 'meta-item';
+      const k = document.createElement('span');
+      k.className = 'meta-k';
+      k.textContent = f.k;
+      const v = document.createElement('div');
+      v.className = 'meta-v';
+      const span = document.createElement('span');
+      span.textContent = f.v;
+      v.appendChild(span);
+      if (f.copy) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = '复制';
+        btn.addEventListener('click', () => copyText(f.v, btn));
+        v.appendChild(btn);
+      }
+      box.append(k, v);
+      grid.appendChild(box);
+    });
+    envPanel.append(head, p, grid);
+  }
+
+  tabBtns.forEach(b => b.addEventListener('click', () => renderEnv(b.dataset.env)));
+  renderEnv('e04');
+
+  // Render SalPhaseIon Interactive Segment Map
+  const segTrack = document.getElementById('seg-track');
+  const segDetail = document.getElementById('seg-detail');
+  let activeSeg = 'p91';
+
+  function renderSegDetail(id) {
+    activeSeg = id;
+    const seg = SAL_SEGMENTS.find(s => s.id === id) || SAL_SEGMENTS[0];
+    Array.from(segTrack.children).forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.seg === id));
+    });
+    const tagCls = seg.cls === 'is-solved' ? 'tag-ok' : (seg.cls === 'is-lock' ? 'tag-bad' : 'tag-warn');
+    segDetail.innerHTML = '';
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:8px;';
+    const title = document.createElement('strong');
+    title.textContent = `${seg.label} ${seg.range}`;
+    const tag = document.createElement('span');
+    tag.className = `tag ${tagCls}`;
+    tag.textContent = seg.status;
+    row.append(title, tag);
+
+    const p = document.createElement('p');
+    p.style.fontSize = '14px';
+    p.textContent = seg.encoding;
+
+    const codeWrap = document.createElement('div');
+    codeWrap.className = 'meta-item';
+    const ck = document.createElement('span');
+    ck.className = 'meta-k';
+    ck.textContent = '原文切片 / 解码内容';
+    const cv = document.createElement('div');
+    cv.className = 'meta-v';
+    const cs = document.createElement('span');
+    cs.textContent = seg.sample;
+    cv.appendChild(cs);
+    codeWrap.append(ck, cv);
+
+    segDetail.append(row, p, codeWrap);
+  }
+
+  SAL_SEGMENTS.forEach(s => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `seg-chip ${s.cls}`;
+    btn.dataset.seg = s.id;
+    btn.setAttribute('aria-pressed', String(s.id === activeSeg));
+    btn.innerHTML = `<span>${s.label}</span><small>${s.range} · ${s.sub}</small>`;
+    btn.addEventListener('click', () => renderSegDetail(s.id));
+    segTrack.appendChild(btn);
+  });
+  renderSegDetail('p91');
+
+  // Render Filterable Elimination Ledger
+  const tbody = document.getElementById('ledger-tbody');
+  const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  const searchInput = document.getElementById('ledger-search');
+  let activeCat = 'all';
+
+  function renderLedger() {
+    const q = (searchInput.value || '').trim().toLowerCase();
+    const rows = LEDGER.filter(item => {
+      if (activeCat !== 'all' && item.cat !== activeCat) return false;
+      if (!q) return true;
+      return (item.id + ' ' + item.obj + ' ' + item.res + ' ' + item.ok).toLowerCase().includes(q);
+    });
+    tbody.innerHTML = '';
+    if (rows.length === 0) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 5;
+      td.style.color = 'var(--muted)';
+      td.textContent = '没有匹配的台账记录。';
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+    rows.forEach(item => {
+      const tr = document.createElement('tr');
+      const catTag = item.cat === 'X' ? ['硬剔除', 'tag-bad'] : (item.cat === 'P' ? ['伪链剔除', 'tag-warn'] : ['减法核验', 'tag-accent']);
+      tr.innerHTML = `
+        <td><strong class="mono">${item.id}</strong></td>
+        <td><span class="tag ${catTag[1]}">${catTag[0]}</span></td>
+        <td>${item.obj}</td>
+        <td>${item.res}</td>
+        <td><span class="tag tag-ok">${item.ok}</span></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.cat;
+      filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderLedger();
+    });
+  });
+  searchInput.addEventListener('input', renderLedger);
+  renderLedger();
+})();
+</script>
+</body>
+</html>
