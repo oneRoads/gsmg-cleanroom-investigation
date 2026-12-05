@@ -1,7 +1,6 @@
 # GSMG.io 5 BTC Puzzle — Cleanroom Investigation
 
-> Draft README for a proposed public repo `oneRoads/gsmg-cleanroom-investigation`.
-> Status 2026-12-05: DRAFT ONLY, not published. Publish only with the owner's consent.
+> Status 2026-12-05: published.
 > This puzzle is unsolved. E04 / E05 / E06 are still unopened.
 
 ## What this is
@@ -35,8 +34,7 @@ The Bifid step is real, but what it decrypts to is not the end: both streams are
 
 ## What was excluded, 2026-12-05
 
-Summary: 12 confirmed, 41 excluded, 10 pad=1 false positives, 6 items remaining.
-Full table: `results/gsmg-2026-12-05-results-table.md` and `results/gsmg-2026-12-05-summary.xlsx`.
+Summary: 12 confirmed, 41 excluded, 10 pad=1 false positives, 6 items remaining. The detailed results table is not published in this repo.
 
 Tested and found random-level, 0 real hits:
 
